@@ -1,0 +1,40 @@
+#cloud-config
+users:
+  - name: root
+    plain_text_passwd: ubuntu
+    lock_passwd: false
+
+ssh_pwauth: true
+
+write_files:
+  - path: /root/.bashrc
+    content: |
+      # Custom bash configuration
+      export HISTSIZE=10000
+      export HISTFILESIZE=20000
+      export HISTCONTROL=ignoredups:erasedups
+      
+      # Colored prompt
+      PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+      
+      # Aliases
+      alias ll='ls -alF'
+      alias la='ls -A'
+      alias l='ls -CF'
+      alias grep='grep --color=auto'
+      
+      # Enable bash completion
+      if ! shopt -oq posix; then
+        if [ -f /usr/share/bash-completion/bash_completion ]; then
+          . /usr/share/bash-completion/bash_completion
+        elif [ -f /etc/bash_completion ]; then
+          . /etc/bash_completion
+        fi
+      fi
+    owner: root:root
+    permissions: '0644'
+
+swap:
+  filename: /swapfile
+  size: 4294967296
+  maxsize: 4294967296
